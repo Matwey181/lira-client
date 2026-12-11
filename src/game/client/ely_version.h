@@ -1,0 +1,6 @@
+#ifndef GAME_CLIENT_ELY_VERSION_H
+#define GAME_CLIENT_ELY_VERSION_H
+
+#define ELY_VERSION "1.0.0"
+
+#endif

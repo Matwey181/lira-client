@@ -26,11 +26,24 @@ jobs:
         version: 1.3.296.0
         cache: true
 
+    - name: Setup environment for noxy-libs
+      run: |
+        # Создаём необходимые директории и копируем библиотеки из подмодулей
+        mkdir -p libs
+        xcopy /E /I /Y noxy-libs\ffmpeg-msvc libs\ffmpeg-msvc
+        xcopy /E /I /Y noxy-libs\glew libs\glew
+        xcopy /E /I /Y noxy-libs\sdl2 libs\sdl2
+        xcopy /E /I /Y noxy-libs\freetype libs\freetype
+        xcopy /E /I /Y noxy-libs\opus libs\opus
+        xcopy /E /I /Y noxy-libs\ogg libs\ogg
+        xcopy /E /I /Y noxy-libs\sqlite libs\sqlite
+        xcopy /E /I /Y noxy-libs\crashpad libs\crashpad
+
     - name: Build in release mode
       run: |
         mkdir release
         cd release
-        cmake -A x64 -DEXCEPTION_HANDLING=ON -DVULKAN=ON -DCMAKE_BUILD_TYPE=Release -Werror=dev -DDOWNLOAD_GTEST=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=. ..
+        cmake .. -A x64 -DEXCEPTION_HANDLING=ON -DVULKAN=ON -DCMAKE_BUILD_TYPE=Release -Werror=dev -DDOWNLOAD_GTEST=OFF -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=. -DNOXY_LIBS_DIR=../libs
         cmake --build . --config Release --target everything
 
     - name: Package
